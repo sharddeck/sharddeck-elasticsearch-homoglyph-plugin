@@ -1,10 +1,10 @@
 # Local engine matrix
 
-Pinned to the newest stable release in each selected major, checked on **2026-09-07**:
+The local matrix uses the following pinned images.
 
 - `es7`: Elasticsearch **7.17.29**, localhost port **9207**.
 - `es8`: Elasticsearch **8.19.21**, localhost port **9208**.
-- `es9`: Elasticsearch **9.5.3**, localhost port **9209**.
+- `es9`: Elasticsearch **9.6.0**, localhost port **9209**.
 - `os1`: OpenSearch **1.3.20**, localhost port **9211**.
 - `os2`: OpenSearch **2.19.6**, localhost port **9212**.
 - `os3`: OpenSearch **3.8.0**, localhost port **9213**.

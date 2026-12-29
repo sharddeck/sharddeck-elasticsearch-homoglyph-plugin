@@ -36,6 +36,7 @@ jobs:
             *-SNAPSHOT|*-*) echo "Release tags require a stable SemVer version: $project_version" >&2; exit 1 ;;
           esac
       - run: ./gradlew clean build
+      - run: ./gradlew :adapters:elasticsearch-7:build -Pelasticsearch7.version=7.17.29
       - run: python3 tools/validate_config.py docs/examples/index.json
       - run: python3 tools/package_manifest.py
       - uses: actions/upload-artifact@v4

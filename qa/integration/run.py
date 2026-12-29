@@ -5,9 +5,12 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 """Build isolated plugin images and verify real-engine analysis; stock containers are untouched."""
-import argparse, datetime, hashlib, json, os, shutil, subprocess, tempfile, time, urllib.request, urllib.error
+import argparse, datetime, hashlib, json, shutil, subprocess, sys, tempfile, time, urllib.request, urllib.error
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "qa"))
+from artifacts import plugin_zip
+
 TARGETS={
  "es7173":("elasticsearch-7","7.17.3","docker.elastic.co/elasticsearch/elasticsearch:7.17.3"),
  "es7":("elasticsearch-7","7.17.29","docker.elastic.co/elasticsearch/elasticsearch:7.17.29"),
@@ -15,7 +18,8 @@ TARGETS={
  "es87":("elasticsearch-stable-8","8.7.0","docker.elastic.co/elasticsearch/elasticsearch:8.7.0"),
  "es8":("elasticsearch-stable-8","8.7.0","docker.elastic.co/elasticsearch/elasticsearch:8.19.21"),
  "es90":("elasticsearch-stable-9","9.0.0","docker.elastic.co/elasticsearch/elasticsearch:9.0.0"),
- "es9":("elasticsearch-stable-9","9.0.0","docker.elastic.co/elasticsearch/elasticsearch:9.5.3"),
+ "es953":("elasticsearch-stable-9","9.0.0","docker.elastic.co/elasticsearch/elasticsearch:9.5.3"),
+ "es9":("elasticsearch-stable-9","9.0.0","docker.elastic.co/elasticsearch/elasticsearch:9.6.0"),
  "os2":("opensearch-2","2.19.6","opensearchproject/opensearch:2.19.6"),
  "os3":("opensearch-3","3.8.0","opensearchproject/opensearch:3.8.0"),
 }
@@ -30,9 +34,8 @@ def require(ok,message):
  if not ok: raise RuntimeError(message)
 def check(target):
  module,compiled,image=TARGETS[target]
- paths=list((ROOT/"adapters"/module/"build"/compiled/"distributions").glob(f"*-{compiled}.zip"))
- require(len(paths)==1,f"Build the exact {compiled} artifact first: {paths}")
- artifact=paths[0]; name="sharddeck-homoglyph-it-"+target; tag="sharddeck-homoglyph-it:"+target
+ artifact=plugin_zip(module,compiled)
+ name="sharddeck-homoglyph-it-"+target; tag="sharddeck-homoglyph-it:"+target
  host="opensearch" if target.startswith("os") else "elasticsearch"
  with tempfile.TemporaryDirectory(prefix="homoglyph-image-") as tmp:
   shutil.copyfile(artifact,Path(tmp)/"plugin.zip")

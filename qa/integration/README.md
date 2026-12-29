@@ -4,8 +4,8 @@
 ./gradlew build
 ./gradlew :adapters:elasticsearch-7:build -Pelasticsearch7.version=7.17.29
 python3 qa/integration/run.py
-# Selected targets: es7173 es7 es80 es87 es8 es90 es9 os2 os3
-# Latest Elasticsearch patch per major, preserving the full matrix report:
+# Selected targets: es7173 es7 es80 es87 es8 es90 es953 es9 os2 os3
+# Highest pinned Elasticsearch version per major, preserving the full matrix report:
 python3 qa/integration/run.py es7 es8 es9 --output qa/integration/latest-elasticsearch.json
 ```
 

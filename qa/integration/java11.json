@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-09-09T14:18:01.248956+00:00",
-  "artifact_sha256": "628d9fb17f7d242ad04315ade884bbf9ef64a94d66f81250da9da42d73500422",
-  "java_version": "11.0.32",
-  "image_id": "sha256:ca05471567558c66967423752d8e094a32aaf46d3c4a1d8f9eebd514f03b8caa",
+  "checked_at": "2026-12-29T10:43:37.195238+00:00",
+  "artifact_sha256": "4707c4802df38db2da6af50458d4a86cc03d5be809c224aaa29c5bd103660046",
+  "java_version": "11.0.33.1",
+  "image_id": "sha256:65721893044659e43e0472a075c3a83a297f6294be3aef2f611cc25f916f00c0",
   "oom_killed": false,
   "exit_code": 143,
   "status": "passed"

@@ -2,7 +2,7 @@
 
 Use JDK 17 and `./gradlew` (Gradle 9.7.1). The Gradle daemon, core, tools, benchmarks and ES7/8 compiler/test toolchains default to Java 17. ES9 and OpenSearch 2 use Java 21; OpenSearch 3 uses Java 25. Core/data/tools and ES7 retain Java 11 bytecode compatibility. Production uses the engine's bundled JDK.
 
-The plugin uses independent SemVer releases; the current line is `0.1.0-SNAPSHOT`. Host compatibility and release rules are defined in [versions and compatibility](releases.md).
+The plugin uses independent SemVer releases. The current version is `0.2.0`. Host compatibility and release rules are defined in [versions and compatibility](releases.md).
 
 The checked-in daemon JVM criteria select Java 17 even when another JDK is on `PATH`. Gradle detects installed toolchains and downloads missing JDKs through the pinned Foojay resolver into its user-home cache. The first full build therefore needs network access for missing Java 21/25 toolchains; an ES7/8-only build needs only Java 17. CI starts on Java 17 and uses the same configuration. [Gradle toolchain provisioning](https://docs.gradle.org/current/userguide/toolchains.html#sec:provisioning).
 
@@ -35,7 +35,7 @@ The compatibility policy and verified matrix are in [versions and compatibility]
 - Elasticsearch classic 7: exact 7.17.3 and 7.17.29 packages; Java release 11.
 - Elasticsearch classic early 8: exact 8.0.0 package; Java release 17. Build other 8.0–8.6 versions with `-Pelasticsearch8.version=VERSION` and test that exact version.
 - Elasticsearch stable 8: compile API 8.7.0; tested on 8.7.0 and 8.19.21; Java release 17.
-- Elasticsearch stable 9: compile API 9.0.0; tested on 9.0.0 and 9.5.3; Java release 21.
+- Elasticsearch stable 9 uses Java 21 and the 9.0.0 API. The same ZIP is tested on 9.0.0, 9.5.3 and 9.6.0.
 - OpenSearch 2: exact 2.19.6 package; Java release 21.
 - OpenSearch 3: exact 3.8.0 package; Java release 25.
 
@@ -46,8 +46,10 @@ Classic version checks require exact descriptors and recompilation; overriding a
 Install the matching ShardDeck ZIP on a stopped node or while building its immutable image.
 
 ```sh
-# Example: Elasticsearch 7.17.3; use absolute paths on the target machine.
-bin/elasticsearch-plugin install --batch file:///absolute/path/sharddeck-homoglyph-elasticsearch-7-0.1.0-SNAPSHOT-7.17.3.zip
+# Elasticsearch 9.6.0 uses the stable 9.0.0 API package.
+bin/elasticsearch-plugin install --batch file:///absolute/path/sharddeck-homoglyph-elasticsearch-stable-9-0.2.0-9.0.0.zip
+# For Elasticsearch 7.17.3, use its exact classic package instead.
+bin/elasticsearch-plugin install --batch file:///absolute/path/sharddeck-homoglyph-elasticsearch-7-0.2.0-7.17.3.zip
 # Start/restart the node and verify _cat/plugins and _analyze.
 ```
 

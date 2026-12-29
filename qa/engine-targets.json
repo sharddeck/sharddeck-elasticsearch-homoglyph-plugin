@@ -3,7 +3,7 @@
   "status": "implemented",
   "plugin_id": "analysis-homoglyph",
   "filter_name": "homoglyph",
-  "plugin_version": "0.1.0-SNAPSHOT",
+  "plugin_version": "0.2.0",
   "version_policy": "docs/releases.md",
   "minimum_supported_engine": "elasticsearch-7.17.3",
   "targets": [
@@ -58,7 +58,8 @@
       "behavior_tested": true,
       "verified_engine_versions": [
         "9.0.0",
-        "9.5.3"
+        "9.5.3",
+        "9.6.0"
       ],
       "evidence": "qa/integration/verification.json"
     },

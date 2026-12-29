@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-29T10:47:52.023135+00:00",
+  "results": [
+    {
+      "target": "es9",
+      "artifact_sha256": "d0b6bc7de2d8c90e475594f54a6607ced52a5b45fe23a43c52abf9136ebbb3e2",
+      "image": "docker.elastic.co/elasticsearch/elasticsearch:9.6.0",
+      "status": "passed",
+      "oom_killed": false
+    }
+  ]
+}

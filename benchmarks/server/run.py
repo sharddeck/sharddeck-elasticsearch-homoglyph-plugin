@@ -9,6 +9,7 @@ import argparse, concurrent.futures, datetime, hashlib, http.client, json, math,
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "qa"))
+from artifacts import plugin_zip
 from node import Node
 
 DOCUMENTS = [line.split("\t", 1)[1] for line in (ROOT / "benchmarks/corpus/documents.tsv").read_text().splitlines()]
@@ -134,7 +135,7 @@ def main():
     if args.seconds < 1 or not 1 <= args.warmup <= 1800 or not math.isfinite(args.rate) or args.seconds * args.rate < 1 or max(args.seconds, args.warmup) * args.rate > 200000:
         parser.error("Require a finite positive rate, at least one measured operation and at most 200000 scheduled operations per phase")
     args.output.mkdir(parents=True, exist_ok=True)
-    artifact = ROOT / "adapters/elasticsearch-7/build/7.17.3/distributions/sharddeck-homoglyph-elasticsearch-7-0.1.0-SNAPSHOT-7.17.3.zip"
+    artifact = plugin_zip("elasticsearch-7", "7.17.3")
     reports = []
     for run_number in range(1):
         implementation = "homoglyph"

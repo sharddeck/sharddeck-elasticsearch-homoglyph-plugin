@@ -9,6 +9,7 @@ import argparse, datetime, hashlib, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "qa"))
+from artifacts import plugin_zip
 from node import Node
 from run import TARGETS
 
@@ -21,7 +22,7 @@ def main():
     results = []
     for target in args.targets:
         module, version, image = TARGETS[target]
-        artifact = next((ROOT / "adapters" / module / "build" / version / "distributions").glob(f"*-{version}.zip"))
+        artifact = plugin_zip(module, version)
         node = Node("sharddeck-homoglyph-coexist-" + target, image, artifact, icu=True)
         result = {"target": target, "artifact_sha256": hashlib.sha256(artifact.read_bytes()).hexdigest(), "image": image}
         print("Checking ICU coexistence: " + target, flush=True)

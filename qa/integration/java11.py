@@ -9,9 +9,10 @@ import datetime, hashlib, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "qa"))
+from artifacts import plugin_zip
 from node import Node
 
-artifact = ROOT / "adapters/elasticsearch-7/build/7.17.3/distributions/sharddeck-homoglyph-elasticsearch-7-0.1.0-SNAPSHOT-7.17.3.zip"
+artifact = plugin_zip("elasticsearch-7", "7.17.3")
 node = Node("sharddeck-homoglyph-java11", "docker.elastic.co/elasticsearch/elasticsearch:7.17.3", artifact, java11=True)
 report = {"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "artifact_sha256": hashlib.sha256(artifact.read_bytes()).hexdigest()}
 with node:

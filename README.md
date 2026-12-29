@@ -4,6 +4,16 @@ Unicode search normalization and bounded confusable expansion for Elasticsearch 
 
 Input `pаypаl` and `paypal` produces the same key. Latin accents, case and visually confusable characters normalize through a fixed pipeline. Expansion can additionally emit pinned Unicode confusable spellings, with strict preflight cardinality and memory limits.
 
+## Elasticsearch 9.6.0
+
+Install [ShardDeck Homoglyph 0.2.0](https://github.com/sharddeck/sharddeck-elasticsearch-homoglyph-plugin/releases/tag/v0.2.0) on each stopped node, then restart it. The `9.0.0` suffix identifies the stable API baseline. The same ZIP is tested on Elasticsearch 9.0.0, 9.5.3 and 9.6.0.
+
+```sh
+bin/elasticsearch-plugin install --batch https://github.com/sharddeck/sharddeck-elasticsearch-homoglyph-plugin/releases/download/v0.2.0/sharddeck-homoglyph-elasticsearch-stable-9-0.2.0-9.0.0.zip
+```
+
+## Build from source
+
 ```sh
 # Build with JDK 17; Gradle selects newer toolchains for adapters that require them.
 ./gradlew build
@@ -11,7 +21,7 @@ python3 tools/package_manifest.py
 python3 tools/validate_config.py docs/examples/index.json
 ```
 
-This **0.1.0-SNAPSHOT development build** includes six adapters, installable ZIPs, bounded memory admission, strict resource ceilings, lifecycle cleanup, JMH and real-engine test harnesses. See [verification](docs/verification.md) for current evidence.
+This pre-1.0 release includes six adapters, installable ZIPs, bounded memory admission, strict resource ceilings, lifecycle cleanup, JMH and real-engine test harnesses. See [verification](docs/verification.md) for current evidence.
 
 Packages are collected in `dist/` with checksums, descriptors, runtime components and artifact-matched engine verification. Classic plugins require the exact engine version; Elasticsearch stable adapters are separate for majors 8 and 9.
 

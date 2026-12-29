@@ -10,12 +10,15 @@ import datetime
 import hashlib
 import json
 import subprocess
+import sys
 import tempfile
 import uuid
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "qa"))
+from artifacts import PLUGIN_VERSION, plugin_zip
 
 
 def main():
@@ -26,10 +29,10 @@ def main():
     if not 4 <= args.seconds <= 86400:
         parser.error("--seconds must be between 4 and 86400")
     args.output.mkdir(parents=True, exist_ok=True)
-    core = (ROOT / "homoglyph-core/build/libs/homoglyph-core-0.1.0-SNAPSHOT.jar").read_bytes()
-    data = (ROOT / "homoglyph-data/build/libs/homoglyph-data-0.1.0-SNAPSHOT.jar").read_bytes()
-    plugin = next((ROOT / "adapters/elasticsearch-7/build/7.17.3/distributions").glob("*-7.17.3.zip"))
+    plugin = plugin_zip("elasticsearch-stable-9", "9.0.0")
     with zipfile.ZipFile(plugin) as archive:
+        core = archive.read(f"homoglyph-core-{PLUGIN_VERSION}.jar")
+        data = archive.read(f"homoglyph-data-{PLUGIN_VERSION}.jar")
         icu = archive.read("icu4j-78.1.jar")
     digest = hashlib.sha256(core + data + icu).hexdigest()
     source = (ROOT / "qa/memory/MemoryStress.java").read_bytes()
@@ -46,7 +49,7 @@ def main():
     if not (runtime / "MemoryStress.class").exists():
         subprocess.run(["javac", "--release", "11", "-cp", str(runtime / "core.jar"), "-d", str(runtime), str(runtime / "MemoryStress.java")], check=True)
     name = "sharddeck-homoglyph-memory-" + digest[:12] + "-" + uuid.uuid4().hex[:8]
-    image = "docker.elastic.co/elasticsearch/elasticsearch:9.5.3"
+    image = "docker.elastic.co/elasticsearch/elasticsearch:9.6.0"
     started = datetime.datetime.now(datetime.timezone.utc).isoformat()
     with tempfile.TemporaryDirectory(prefix="homoglyph-memory-owner-") as temporary:
         cidfile = Path(temporary) / "container-id"

@@ -6,7 +6,7 @@
 name: sharddeck-homoglyph
 
 # Functional test nodes. Start one at a time on a development machine.
-# Version tags were checked against engine releases on 2026-09-07.
+# See docker/README.md for the pinned engine versions.
 x-runtime: &runtime
   restart: "no"
   cpus: 2.0
@@ -76,7 +76,7 @@ services:
 
   es9:
     <<: *runtime
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
     stop_grace_period: 90s
     profiles: [latest, elasticsearch]
     environment:
